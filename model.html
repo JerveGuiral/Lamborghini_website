@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Model | HalvenMotos</title>
+<meta name="description" content="HalvenMotos model details, highlights and full specifications.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="https://fonts.gstatic.com/s/albertsans/v4/i7dOIFdwYjGaAMFtZd_QA1ZbYFc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <button class="sh-menu" type="button" aria-label="Open menu" data-menu-open><svg viewBox="0 0 12 10" aria-hidden="true"><path d="M0 1.2h12M0 5h12M0 8.8h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <a class="sh-logo" href="index.html">HalvenMotos<sup>®</sup></a>
+  <nav class="sh-links" aria-label="Primary"><a href="models.html">Models</a><a href="about.html">About</a><a class="sh-cta" href="contact.html">Contact Now</a></nav>
+</header>
+
+<main id="main">
+  <section class="model-hero paint-bg" data-f="hero" aria-labelledby="model-name">
+    <div class="wrap">
+      <p class="eyebrow" data-f="kind"></p>
+      <h1 class="mh-word" id="model-name" data-f="name"></h1>
+      <img class="mh-car" data-f="img" alt="" width="1340" height="512">
+      <p class="mh-tag" data-f="tagline"></p>
+      <dl class="stat-panel" data-f="stats"></dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="overview-title">
+    <div class="wrap split">
+      <div class="split-copy reveal">
+        <p class="eyebrow">Overview</p>
+        <h2 class="h2" id="overview-title" data-f="headline"></h2>
+      </div>
+      <div class="split-copy reveal" data-f="blurb"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="hl-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Highlights</p>
+        <h2 class="h2" id="hl-title" data-f="hl-title"></h2>
+      </div>
+      <div class="tiles" data-f="highlights"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="spec-caption">
+    <div class="wrap">
+      <div class="table-wrap reveal" tabindex="0" role="region" aria-labelledby="spec-caption">
+        <table class="spec-table" data-f="table"></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-dark" aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Keep looking</p>
+        <h2 class="h2" id="more-title">The rest of the lineup.</h2>
+      </div>
+      <div class="card-grid three" data-cards id="others"></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-band reveal" data-f="cta">
+        <p class="eyebrow" style="color:rgba(255,255,255,.7)">Test drive</p>
+        <h2 class="h2" id="cta-title" data-f="cta-title"></h2>
+        <p>Book a drive at Halven Works, or have a car brought to your door.</p>
+        <div class="actions"><a class="btn btn-accent" data-f="cta-link" href="contact.html">Book a test drive</a><a class="btn btn-ghost" href="models.html">Compare models</a></div>
+        <img data-f="cta-img" alt="" width="1340" height="512" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+</main>
+<div data-site-footer></div>
+
+<script src="assets/models.js"></script>
+<script>
+// Fill the page for ?m=<id> before site.js runs (so cards and reveals see the final content).
+(() => {
+  const MODELS = window.HALVEN_MODELS;
+  const id = new URLSearchParams(location.search).get('m');
+  const m = MODELS.find((x) => x.id === id) || MODELS[0];
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const $ = (k) => document.querySelector(`[data-f="${k}"]`);
+
+  document.title = `${m.name} | HalvenMotos`;
+  document.querySelector('meta[name="description"]').content = `${m.name}: ${m.tagline}`;
+  $('hero').style.setProperty('--c', m.color);
+  $('kind').textContent = `${m.kind} · ${m.paint}`;
+  $('name').textContent = m.name;
+  $('img').src = m.img;
+  $('img').alt = `${m.name} in ${m.paint}, side view`;
+  $('tagline').textContent = m.tagline;
+  const S = m.specs;
+  $('stats').innerHTML = [['0–100 km/h', S.accel], ['Top speed', S.top], ['Engine', S.engine], ['Drivetrain', S.drive], ['Range (per tank)', S.range], ['Seats', S.seats]]
+    .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+  $('headline').textContent = m.tagline;
+  $('blurb').innerHTML = m.blurb.map((p) => `<p>${esc(p)}</p>`).join('') + `
+    <p class="swatch-line" style="--c:${m.color}"><i aria-hidden="true"></i>Shown in ${esc(m.paint)}</p>
+    <a class="btn btn-accent" href="contact.html?m=${m.id}">Book a ${esc(m.name)} test drive</a>`;
+  $('hl-title').textContent = `What makes a ${m.name}.`;
+  $('highlights').innerHTML = m.highlights.map((h, i) => `
+    <article class="tile reveal"><span class="num">0${i + 1}</span><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></article>`).join('');
+  $('table').innerHTML = `<caption id="spec-caption">${esc(m.name)} full specifications</caption>
+    <tbody>${m.full.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody>`;
+  document.getElementById('others').dataset.exclude = m.id;
+  $('cta').style.setProperty('--c', m.color);
+  $('cta-title').textContent = `Drive the ${m.name}.`;
+  $('cta-link').href = `contact.html?m=${m.id}`;
+  $('cta-img').src = m.img;
+})();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

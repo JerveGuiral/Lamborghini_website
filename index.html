@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HalvenMotos | Ride Out</title>
+<meta name="description" content="HalvenMotos supercars in four paints: blaze orange, race red, viper green and solar yellow.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="https://fonts.gstatic.com/s/albertsans/v4/i7dOIFdwYjGaAMFtZd_QA1ZbYFc.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+@font-face {
+  font-family: "Albert Sans";
+  src: url(https://fonts.gstatic.com/s/albertsans/v4/i7dOIFdwYjGaAMFtZd_QA1ZbYFc.woff2) format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --first: #8c3a0e;
+  --ink: #1d222b;
+  --muted: #4b4f57;
+  --panel: rgba(246, 246, 246, .94);
+  --arrow: #ffe100;
+  --arrow-ink: #16140a;
+  --divider: rgba(29, 34, 43, .11);
+  --dot: rgba(255, 255, 255, .29);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  color: var(--ink);
+  font-family: "Albert Sans", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+button {
+  font: inherit; color: inherit; border: 0; background: none;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.hero :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.hero .specs :focus-visible { outline-color: var(--ink); }
+svg { display: block; }
+a.contact, a.full { display: grid; place-items: center; text-decoration: none; }
+.sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- hero + layers ---------- */
+.hero {
+  --u: 1px;
+  position: relative; width: 100%; height: 100vh; height: 100svh;
+  overflow: hidden; isolation: isolate; background-color: var(--first);
+}
+.dots {
+  position: absolute; left: 0; top: 0; width: 100%; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(circle, var(--dot) 0, var(--dot) 1.15px, rgba(255, 255, 255, 0) 1.75px);
+  -webkit-mask-image: linear-gradient(#000 25%, transparent);
+  mask-image: linear-gradient(#000 25%, transparent);
+}
+.word {
+  position: absolute; z-index: 1; pointer-events: none;
+  -webkit-user-select: none; user-select: none; line-height: 1; font-weight: 450;
+  will-change: transform; /* own layer: grayscale AA, no colour fringing on the huge glyphs */
+}
+.word svg { width: 100%; height: 100%; overflow: visible; }
+.word text { fill: #fff; font-family: "Albert Sans", Arial, sans-serif; font-weight: 450; }
+.stage { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.drag {
+  position: absolute; inset: 0; z-index: 3; touch-action: pan-y; cursor: grab;
+  -webkit-user-select: none; user-select: none;
+}
+.drag.grabbing { cursor: grabbing; }
+.js .hero.pending :is(.word, .stage, .nav, .arrow, .specs) { opacity: 0; }
+
+/* ---------- nav (wide by default) ---------- */
+.nav { position: absolute; left: 0; top: 0; width: 100%; height: calc(72 * var(--u)); z-index: 4; pointer-events: none; }
+.nav button { pointer-events: auto; }
+.menu {
+  position: absolute; left: calc(31.5 * var(--u)); top: calc(15.5 * var(--u));
+  width: max(30px, calc(40 * var(--u))); height: max(30px, calc(40 * var(--u)));
+  border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center;
+}
+.menu svg { width: max(10px, calc(12 * var(--u))); height: max(8px, calc(10 * var(--u))); }
+.logo {
+  position: absolute; left: 50%; top: calc(35.8 * var(--u)); transform: translate(-50%, -50%);
+  margin-left: calc(-1.5 * var(--u)); font-weight: 400; color: #fff;
+  font-size: max(15px, calc(22.2 * var(--u))); line-height: 1; letter-spacing: .032em; white-space: nowrap;
+}
+.logo sup { font-size: .72em; line-height: 0; vertical-align: .38em; letter-spacing: 0; }
+.contact {
+  position: absolute; right: calc(40 * var(--u)); top: calc(17 * var(--u));
+  width: max(92px, calc(127 * var(--u))); height: max(28px, calc(39 * var(--u)));
+  border-radius: 99px; background: #fff; color: var(--ink); font-weight: 540;
+  font-size: max(11px, calc(12.6 * var(--u))); letter-spacing: .024em; white-space: nowrap;
+}
+.tier-short .nav, .tier-tall .nav { height: 56px; }
+.tier-short .menu { left: 14px; top: 9px; width: 32px; height: 32px; }
+.tier-short .logo { top: 25px; font-size: 16px; }
+.tier-short .contact { right: 14px; top: 10px; width: 98px; height: 30px; font-size: 11.5px; }
+.tier-tall .menu { left: 16px; top: 13px; width: 34px; height: 34px; }
+.tier-tall .logo { top: 30px; font-size: 17px; }
+.tier-tall .contact { right: 16px; top: 14px; width: 98px; height: 32px; font-size: 11.5px; }
+.tier-tall.narrow .menu { left: 10px; }
+.tier-tall.narrow .logo { font-size: 14px; letter-spacing: .01em; }
+.tier-tall.narrow .contact { right: 10px; width: 86px; font-size: 11px; }
+.tier-tall.tablet .menu { left: 24px; top: 20px; width: 46px; height: 46px; }
+.tier-tall.tablet .menu svg { width: 15px; height: 12px; }
+.tier-tall.tablet .logo { top: 43px; font-size: 25px; }
+.tier-tall.tablet .contact { right: 24px; top: 21px; width: 134px; height: 44px; font-size: 14.5px; }
+
+/* ---------- arrows ---------- */
+.arrow {
+  position: absolute; z-index: 5; width: 36px; height: 36px; transform: translate(-50%, -50%);
+  border-radius: 50%; background: var(--arrow); color: var(--arrow-ink); display: grid; place-items: center;
+}
+.arrow::before { content: ""; position: absolute; inset: -6px; }
+.arrow svg { width: 40%; height: 40%; fill: none; stroke: currentColor; stroke-width: 1.7; }
+
+/* ---------- button feedback ---------- */
+.menu, .contact, .full, .arrow {
+  transition: transform .25s cubic-bezier(.22, 1, .36, 1), background-color .2s, color .2s, box-shadow .25s;
+}
+.menu:hover, .contact:hover { background: var(--arrow); }
+.menu:hover { transform: scale(1.07); }
+.contact:hover { transform: translateY(-1px); }
+.menu:active { transform: scale(.92); transition-duration: .08s; }
+.contact:active { transform: scale(.95); transition-duration: .08s; }
+.full:hover { background: var(--ink); color: #fff; }
+.full:active { transform: scale(.95); }
+.arrow svg { transition: translate .25s cubic-bezier(.22, 1, .36, 1); }
+.arrow:hover { transform: translate(-50%, -50%) scale(1.1); box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .5); }
+.arrow:active { transform: translate(-50%, -50%) scale(.9); transition-duration: .08s; }
+.arrow.prev:hover svg { translate: -2px 0; }
+.arrow.next:hover svg { translate: 2px 0; }
+/* ring that pulses out from an arrow when it moves the carousel */
+.arrow::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 0 0 rgba(255, 225, 0, .7); opacity: 0;
+}
+.arrow.pulse::after { animation: arrow-pulse .6s ease-out; }
+@keyframes arrow-pulse { from { opacity: 1; box-shadow: 0 0 0 0 rgba(255, 225, 0, .7); } to { opacity: 0; box-shadow: 0 0 0 14px rgba(255, 225, 0, 0); } }
+/* ---------- scrolling away from the hero: word lifts, cars sink back, chrome fades ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .hero { view-timeline: --hero; }
+    .hero .word { animation: hero-word linear both; animation-timeline: --hero; animation-range: exit 0% exit 90%; }
+    .hero .stage { animation: hero-stage linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+    .hero .dots { animation: hero-dots linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+    .hero :is(.nav, .arrow, .specs) { animation: hero-fade linear both; animation-timeline: --hero; animation-range: exit 0% exit 45%; }
+    @keyframes hero-word { to { translate: 0 -35%; scale: .92; opacity: 0; } }
+    @keyframes hero-stage { to { translate: 0 22%; opacity: .15; } }
+    @keyframes hero-dots { to { translate: 0 -25%; opacity: 0; } }
+    @keyframes hero-fade { to { opacity: 0; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu:hover, .contact:hover, .menu:active, .contact:active, .full:active { transform: none; }
+  .arrow:hover, .arrow:active { transform: translate(-50%, -50%); }
+  .arrow.pulse::after { animation: none; }
+}
+
+/* ---------- spec row (wide by default) ---------- */
+.specs {
+  position: absolute; left: 50%; transform: translateX(-50%); z-index: 4; background: var(--panel);
+  bottom: calc(29 * var(--u));
+  width: min(calc(100% - 48px), max(calc(1313 * var(--u)), 880px));
+  padding: calc(16 * var(--u)) calc(29 * var(--u)) calc(13.5 * var(--u)) calc(32 * var(--u));
+  border-radius: max(12px, calc(17 * var(--u)));
+}
+.specs-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  height: max(24px, calc(30 * var(--u)));
+}
+.specs h2 { line-height: 1; font-weight: 435; letter-spacing: -.013em; font-size: max(13px, calc(18 * var(--u))); }
+.full {
+  flex: none; border-radius: 99px; background: #fff; box-shadow: 0 2px 8px rgba(20, 20, 30, .07);
+  font-weight: 530; letter-spacing: .006em; white-space: nowrap;
+  width: max(100px, calc(135 * var(--u))); height: max(24px, calc(30 * var(--u)));
+  font-size: max(11px, calc(12.5 * var(--u)));
+}
+.specs ul {
+  list-style: none; display: grid; margin-top: calc(20 * var(--u));
+  grid-template-columns:
+    minmax(max-content, 186fr) minmax(max-content, 223fr) minmax(max-content, 223fr)
+    minmax(max-content, 212fr) minmax(max-content, 229fr) minmax(max-content, 176fr);
+}
+.specs li {
+  position: relative; display: grid; align-items: center;
+  grid-template-columns: max(15px, calc(18 * var(--u))) max-content;
+  column-gap: calc(15 * var(--u));
+  padding: calc(2 * var(--u)) calc(6 * var(--u)) calc(2 * var(--u)) calc(47 * var(--u));
+}
+.specs li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--divider); }
+.specs li:first-child::before { display: none; }
+.specs li:first-child { padding-left: calc(3 * var(--u)); }
+.specs li svg { width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
+.specs dl { line-height: 1.2; }
+.specs dt { color: var(--muted); font-weight: 400; white-space: nowrap; letter-spacing: -.02em; font-size: max(11px, calc(12.9 * var(--u))); }
+.specs dd { font-weight: 560; letter-spacing: .008em; white-space: nowrap; font-size: max(11.5px, calc(14.5 * var(--u))); margin-top: calc(7.5 * var(--u)); }
+
+/* short */
+.tier-short .specs { bottom: 8px; width: min(calc(100% - 20px), 960px); padding: 6px 10px 7px; border-radius: 12px; }
+.tier-short .specs-head { height: 26px; }
+.tier-short .specs h2 { font-size: 13px; }
+.tier-short .full { width: 100px; height: 24px; font-size: 11px; }
+.tier-short .specs ul { margin-top: 4px; grid-template-columns: repeat(6, minmax(max-content, 1fr)); }
+.tier-short.cols-3 .specs ul { grid-template-columns: repeat(3, minmax(max-content, 1fr)); row-gap: 3px; }
+.tier-short .specs li { grid-template-columns: 15px max-content; column-gap: 6px; padding: 1px 4px 1px 9px; }
+.tier-short .specs dt { font-size: 11px; }
+.tier-short .specs dd { font-size: 11.5px; margin-top: 1px; }
+
+/* tall */
+.tier-tall .specs {
+  bottom: max(10px, env(safe-area-inset-bottom)); width: calc(100% - 20px); max-width: 780px;
+  padding: 10px 12px 11px; border-radius: 14px;
+}
+.tier-tall .specs-head { height: 30px; }
+.tier-tall .specs h2 { font-size: 15px; }
+.tier-tall .full { width: 108px; height: 28px; font-size: 11.5px; }
+.tier-tall .specs ul { margin-top: 7px; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 7px; }
+.tier-tall.cols-3 .specs ul { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 12px; }
+.tier-tall .specs li { grid-template-columns: 16px max-content; column-gap: 8px; padding: 1px 2px 1px 12px; }
+.tier-tall .specs dt { font-size: 11.5px; }
+.tier-tall .specs dd { font-size: 13px; margin-top: 2px; }
+.tier-tall.narrow .specs li { padding-left: 8px; column-gap: 6px; }
+.tier-tall.narrow .specs dt { font-size: 11px; letter-spacing: 0; }
+.tier-tall.roomy .specs { padding: 16px 15px 18px; border-radius: 17px; }
+.tier-tall.roomy .specs h2 { font-size: 17px; }
+.tier-tall.roomy .full { width: 116px; height: 32px; font-size: 12px; }
+.tier-tall.roomy .specs ul { margin-top: 14px; row-gap: 16px; }
+.tier-tall.roomy .specs dt { font-size: 12.5px; }
+.tier-tall.roomy.narrow .specs dt { font-size: 11px; }
+.tier-tall.roomy .specs dd { font-size: 14.5px; margin-top: 3px; }
+.tier-tall.tablet .specs { bottom: 24px; width: calc(100% - 40px); max-width: 960px; padding: 24px 26px 28px; border-radius: 22px; }
+.tier-tall.tablet .specs-head { height: 42px; }
+.tier-tall.tablet .specs h2 { font-size: 23px; }
+.tier-tall.tablet .full { width: 146px; height: 42px; font-size: 14.5px; }
+.tier-tall.tablet .specs ul { margin-top: 24px; row-gap: 28px; }
+.tier-tall.tablet .specs li { grid-template-columns: 22px max-content; column-gap: 12px; padding-left: 20px; }
+.tier-tall.tablet .specs dt { font-size: 15px; }
+.tier-tall.tablet .specs dd { font-size: 18px; margin-top: 5px; }
+
+/* first item of each row: no divider, 2px inset */
+.tier-short.cols-3 .specs li:nth-child(3n+1)::before,
+.tier-tall .specs li:nth-child(2n+1)::before,
+.tier-tall.cols-3 .specs li:nth-child(3n+1)::before { display: none; }
+.tier-tall.cols-3 .specs li:nth-child(2n+1):not(:nth-child(3n+1))::before { display: block; }
+.tier-short .specs li:first-child,
+.tier-short.cols-3 .specs li:nth-child(3n+1),
+.tier-tall:not(.cols-3) .specs li:nth-child(2n+1),
+.tier-tall.cols-3 .specs li:nth-child(3n+1) { padding-left: 2px; }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#lineup">Skip to content</a>
+<header class="site-header is-floating">
+  <button class="sh-menu" type="button" aria-label="Open menu" data-menu-open><svg viewBox="0 0 12 10" aria-hidden="true"><path d="M0 1.2h12M0 5h12M0 8.8h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <a class="sh-logo" href="index.html">HalvenMotos<sup>®</sup></a>
+  <nav class="sh-links" aria-label="Primary"><a href="models.html">Models</a><a href="about.html">About</a><a class="sh-cta" href="contact.html">Contact Now</a></nav>
+</header>
+<main id="main">
+<section class="hero pending" id="hero" aria-roledescription="carousel" aria-label="HalvenMotos paint colours">
+  <div class="dots" aria-hidden="true"></div>
+
+  <h1 class="word">
+    <span class="sr">Ride out</span>
+    <svg aria-hidden="true" viewBox="0 0 1357 198.5" preserveAspectRatio="none"><text x="0" y="198.5" font-size="283">RIDE OUT</text></svg>
+  </h1>
+
+  <canvas class="stage" aria-hidden="true"></canvas>
+  <div class="drag" aria-hidden="true"></div>
+
+  <header class="nav">
+    <button class="menu" type="button" aria-label="Open menu" data-menu-open>
+      <svg viewBox="0 0 12 10" aria-hidden="true"><path d="M0 1.2h12M0 5h12M0 8.8h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+    <p class="logo">HalvenMotos<sup>®</sup></p>
+    <a class="contact" href="contact.html">Contact Now</a>
+  </header>
+
+  <button class="arrow prev" type="button" aria-label="Previous colour">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15 8H1.6M7 2.4 1.4 8 7 13.6"/></svg>
+  </button>
+  <button class="arrow next" type="button" aria-label="Next colour">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13.4M9 2.4 14.6 8 9 13.6"/></svg>
+  </button>
+
+  <section class="specs" aria-labelledby="specs-title">
+    <div class="specs-head">
+      <h2 id="specs-title"><span data-spec="name">Vento</span> Spec Details</h2>
+      <a class="full" href="model.html?m=vento">View Full Specs</a>
+    </div>
+    <ul>
+      <li>
+        <svg viewBox="0 0 20 22" aria-hidden="true"><path d="M10 20.5S2 13.4 2 8.6a8 8 0 0 1 16 0c0 4.8-8 11.9-8 11.9z"/><path d="M10 13.6s-4.2-2.2-4.2-5.2a4.2 4.2 0 0 1 8.4 0c0 3-4.2 5.2-4.2 5.2z"/><circle cx="10" cy="8.5" r=".9"/></svg>
+        <dl><dt>Range (per tank)</dt><dd data-spec="range">520 km</dd></dl>
+      </li>
+      <li>
+        <svg viewBox="0 0 20 22" aria-hidden="true"><path d="M10 11.5V2.8a8.7 8.7 0 1 1-6.6 3z"/></svg>
+        <dl><dt>Top Speed</dt><dd data-spec="top">345 km/h</dd></dl>
+      </li>
+      <li>
+        <svg viewBox="0 0 20 22" aria-hidden="true"><path d="M7.2 2h7.3l-2.4 6.6h5.2L6.8 20.4l2.1-7.8H3.3z"/></svg>
+        <dl><dt>0–100 km/h</dt><dd data-spec="accel">2.6 s</dd></dl>
+      </li>
+      <li>
+        <svg viewBox="0 0 20 22" aria-hidden="true"><circle cx="10" cy="11" r="2"/><path d="M10 9C6 7 6.2 2.6 9.4 2.4c3.4-.2 3.5 4 .6 6.6zM12 11c2-4 6.4-3.8 6.6-.6.2 3.4-4 3.5-6.6.6zM10 13c4 2 3.8 6.4.6 6.6-3.4.2-3.5-4-.6-6.6zM8 11c-2 4-6.4 3.8-6.6.6C1.2 8.2 5.4 8.1 8 11z"/></svg>
+        <dl><dt>Drivetrain</dt><dd data-spec="drive">AWD</dd></dl>
+      </li>
+      <li>
+        <svg viewBox="0 0 22 22" aria-hidden="true"><path d="m8.6 14.4-6-7.3 4.6-3.8 3.8 4.6 3.8-4.6 4.6 3.8-6 7.3M4.5 9.4l4.6-3.8M17.5 9.4l-4.6-3.8"/><circle cx="11" cy="15.8" r="3.6"/><circle cx="11" cy="15.8" r=".9"/></svg>
+        <dl><dt>Engine</dt><dd data-spec="engine">V12 hybrid</dd></dl>
+      </li>
+      <li>
+        <svg viewBox="0 0 20 22" aria-hidden="true"><path d="M5.4 12.2V5.6A3.6 3.6 0 0 1 9 2h2a3.6 3.6 0 0 1 3.6 3.6v6.6"/><path d="M5.4 12.2h9.2l2 3.2a1.5 1.5 0 0 1-1.3 2.3H4.7a1.5 1.5 0 0 1-1.3-2.3zM7.4 17.7v2.6M12.6 17.7v2.6"/></svg>
+        <dl><dt>Seats</dt><dd data-spec="seats">2 seats</dd></dl>
+      </li>
+    </ul>
+  </section>
+
+  <p class="sr" id="status" aria-live="polite"></p>
+</section>
+
+<section class="section" id="lineup" aria-labelledby="lineup-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">The lineup</p>
+      <h2 class="h2" id="lineup-title">Four ways out.</h2>
+      <p class="lede">Every HalvenMotos sits on the same ground line and shares one idea: a car should feel lighter the faster it goes.</p>
+    </div>
+    <div class="card-grid" data-cards data-big-name></div>
+    <p style="margin-top:36px"><a class="link-arrow" href="models.html">Compare all four models <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13.4M9 2.4 14.6 8 9 13.6"/></svg></a></p>
+  </div>
+</section>
+
+<section class="section on-dark" aria-labelledby="numbers-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">By the numbers</p>
+      <h2 class="h2" id="numbers-title">Quick, and made by hand.</h2>
+    </div>
+    <div class="numbers reveal">
+      <div><strong>980<small>hp</small></strong><span>Vento system output</span></div>
+      <div><strong>2.6<small>s</small></strong><span>0–100 km/h in the Vento</span></div>
+      <div><strong>345<small>km/h</small></strong><span>Top speed, Vento</span></div>
+      <div><strong>48<small>h</small></strong><span>Hand-finishing on every car</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="craft-title">
+  <div class="wrap split">
+    <div class="split-copy reveal">
+      <p class="eyebrow">Halven Works</p>
+      <h2 class="h2" id="craft-title">Built slowly, driven fast.</h2>
+      <p>Each car is assembled by a team of eleven, from the carbon tub to the last stitch. Paint alone takes four days: seven coats, hand-sanded between every one.</p>
+      <p>When it's finished, the lead engineer signs the engine bay. That signature stays with the car for life.</p>
+      <a class="btn btn-accent" href="about.html">Read our story <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13.4M9 2.4 14.6 8 9 13.6"/></svg></a>
+    </div>
+    <div class="feature-card paint-bg reveal" style="--c:#2b5e1e">
+      <div class="chips" aria-hidden="true"><span class="chip">Carbon monocoque</span><span class="chip">Seven-coat paint</span><span class="chip">Signed engine bay</span></div>
+      <img src="assets/car-2.webp" alt="Serpe in Viper green, side view" width="1340" height="512" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" aria-labelledby="own-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Ownership</p>
+      <h2 class="h2" id="own-title">Beyond the drive.</h2>
+    </div>
+    <div class="tiles">
+      <article class="tile reveal">
+        <span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg></span>
+        <h3>Halven Studio</h3>
+        <p>Your paint, your stitching, your numbers on the door. Spec your car one-to-one with the designers who drew it.</p>
+      </article>
+      <article class="tile reveal">
+        <span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg></span>
+        <h3>Track Academy</h3>
+        <p>Four days a year on closed circuits, coached by the drivers who tuned the cars. Every owner gets a place.</p>
+      </article>
+      <article class="tile reveal">
+        <span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M13.5 9.5 16 12"/></svg></span>
+        <h3>Concierge</h3>
+        <p>Collection, servicing and winter storage, all handled by one named contact wherever we deliver.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta-band reveal" style="--c:#7e1a1c">
+      <p class="eyebrow" style="color:rgba(255,255,255,.7)">Test drive</p>
+      <h2 class="h2" id="cta-title">Feel it for yourself.</h2>
+      <p>Book a drive at Halven Works, or have a car brought to your door.</p>
+      <div class="actions">
+        <a class="btn btn-accent" href="contact.html">Book a test drive</a>
+        <a class="btn btn-ghost" href="models.html">Compare models</a>
+      </div>
+      <img src="assets/car-1.webp" alt="" width="1340" height="512" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+</main>
+<div data-site-footer></div>
+
+<script src="assets/models.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/cars.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  // ---------- data ----------
+  const SLIDES = [
+    { name: 'Blaze orange', color: '#8c3a0e' },
+    { name: 'Race red',     color: '#7e1a1c' },
+    { name: 'Viper green',  color: '#2b5e1e' },
+    { name: 'Solar yellow', color: '#7d5d00' },
+  ];
+  const IMAGE_SOURCES = window.CAR_IMAGES || [0, 1, 2, 3].map((i) => `assets/car-${i}.webp`);
+  // Per photo, in crop pixels (see assets/meta.json): tyre ground line and wheel centres.
+  const CAR_META = [
+    { ground: 440, wheels: [258, 1037] },
+    { ground: 440, wheels: [258, 1037] },
+    { ground: 440, wheels: [258, 1037] },
+    { ground: 452, wheels: [279, 1063] },
+  ];
+  const CROP_W = 1340, CROP_H = 512;
+
+  // Texture: 2048 x 512; the crop sits at 1:1, all cars on one ground line.
+  const TEX = { w: 2048, h: 512, carW: 1254, cx: 1023, ground: 452, cy: 274, left: (2048 - CROP_W) / 2 };
+  const SPORT_ASPECT = ((TEX.ground - TEX.cy) * 2) / TEX.carW; // body height / width of the low cars
+
+  // Design frame (1440 x 810)
+  const F = {
+    wordX: 22.5, wordTop: 159, wordW: 1357, cap: 198.5,
+    carCX: 710, carW: 1100, ground: 628, step: 928,
+    arrowL: 135, arrowR: 1285, arrowD: 36,
+  };
+  F.carCY = F.ground - (TEX.ground - TEX.cy) * F.carW / TEX.carW;
+  F.arrowY = F.carCY + 4;
+  const SIDE = 740 / 1240;
+  const SIDE_BLUR = 4.5;
+  const DUR = 1400;
+  const WAIT = 2000;
+
+  const LETTERS = [
+    ['R', 22.5, 185], ['I', 214.5, 245.5], ['D', 282.5, 464], ['E', 495, 640],
+    ['O', 760, 978], ['U', 1010, 1187], ['T', 1212, 1379.5],
+  ];
+  const BG_ROWS = [0, 70, 120, 200, 248, 300, 380, 450, 530, 610, 700, 810];
+  const BG_AMT = [-0.34, -0.26, -0.20, -0.08, 0, 0.08, 0.21, 0.36, 0.53, 0.66, 0.755, 0.82];
+
+  // ---------- elements ----------
+  const hero = document.getElementById('hero');
+  const dots = hero.querySelector('.dots');
+  const word = hero.querySelector('.word');
+  const wordSvg = word.querySelector('svg');
+  const canvas = hero.querySelector('.stage');
+  const surface = hero.querySelector('.drag');
+  const nav = hero.querySelector('.nav');
+  const prevBtn = hero.querySelector('.arrow.prev');
+  const nextBtn = hero.querySelector('.arrow.next');
+  const specs = hero.querySelector('.specs');
+  const status = document.getElementById('status');
+
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const mod = (n, m) => ((n % m) + m) % m;
+  const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const COLORS = SLIDES.map((s) => hexRgb(s.color));
+  const reducedMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reduced = reducedMQ.matches;
+
+  // ---------- easing: cubic-bezier(0.51, 0, 0, 0.98) ----------
+  const X1 = 0.51, Y1 = 0, X2 = 0, Y2 = 0.98;
+  const bez = (t, a, b) => 3 * (1 - t) * (1 - t) * t * a + 3 * (1 - t) * t * t * b + t * t * t;
+  function solve(target, a, b) {
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (bez(m, a, b) < target) lo = m; else hi = m; }
+    return (lo + hi) / 2;
+  }
+  const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : bez(solve(x, X1, X2), Y1, Y2));
+  const invEase = (y) => (y <= 0 ? 0 : y >= 1 ? 1 : bez(solve(y, Y1, Y2), X1, X2));
+
+  // ---------- layout ----------
+  let W = 0, H = 0, dpr = 1;
+  const G = { word: {}, carCX: 0, carCY: 0, carW: 0, ground: 0, step: 1, arrows: {} };
+
+  function layout() {
+    W = hero.clientWidth; H = hero.clientHeight;
+    if (!W || !H) return;
+    const tier = W / H < 1.2 ? 'tall' : (H <= 500 || W < 900) ? 'short' : 'wide';
+    const tall = tier === 'tall', short = tier === 'short';
+    const cls = hero.classList;
+    cls.toggle('tier-wide', tier === 'wide');
+    cls.toggle('tier-short', short);
+    cls.toggle('tier-tall', tall);
+    cls.toggle('cols-3', (tall && W >= 560) || (short && W < 840));
+    cls.toggle('narrow', tall && W < 360);
+    cls.toggle('roomy', tall && W < 560 && H >= 720);
+    cls.toggle('tablet', tall && W >= 580 && H >= 900);
+    hero.style.setProperty('--u', (tier === 'wide' ? Math.min(W / 1440, H / 810) : 1) + 'px');
+    const panelTop = specs.offsetTop;
+
+    if (!tall) {
+      let u, ox, oy;
+      if (tier === 'wide') {
+        u = Math.min(W / 1440, H / 810);
+        ox = W / 2 - 720 * u;
+        oy = (H - 810 * u) * 0.5;
+        const room = panelTop - 8 - (oy + F.ground * u);
+        if (room < 0) oy += room;
+      } else {
+        const band = panelTop - 46;
+        u = Math.min(W / 1440, (band - 10) / 478);
+        ox = W / 2 - 720 * u;
+        oy = 46 + (band - 478 * u) / 2 - 150 * u;
+      }
+      const X = (x) => ox + x * u, Y = (y) => oy + y * u;
+      G.word = { x: X(F.wordX), top: Y(F.wordTop), w: F.wordW * u, cap: F.cap * u };
+      G.carCX = X(F.carCX); G.carCY = Y(F.carCY); G.carW = F.carW * u; G.ground = Y(F.ground);
+      G.step = F.step * u;
+      G.arrows = { x1: X(F.arrowL), x2: X(F.arrowR), y: Y(F.arrowY), d: Math.max(28, F.arrowD * u) };
+    } else {
+      const tablet = cls.contains('tablet');
+      const navBottom = tablet ? 84 : 58;
+      const band = panelTop - navBottom;
+      const wordK = (W - 14) / 1357;
+      const bikeW = 0.92 * W;
+      const overlap = 0.6 * F.cap * wordK;      // low cars start 60% of the way down the word
+      const bikeH = SPORT_ASPECT * bikeW;
+      const d = tablet ? 54 : H >= 720 ? 44 : 38;
+      const gap = 12 + d;
+      const k = Math.min(1, (band - 16 - gap) / (overlap + bikeH));
+      const top = navBottom + (band - (overlap + bikeH) * k - gap) / 2;
+      const ww = 1357 * wordK * k;
+      G.word = { x: (W - ww) / 2, top, w: ww, cap: F.cap * wordK * k };
+      G.carW = bikeW * k;
+      G.carCX = W / 2;
+      G.carCY = top + overlap * k + (bikeH * k) / 2;
+      G.ground = top + (overlap + bikeH) * k;
+      G.step = W / 2 - 0.022 * W + (bikeW * k * SIDE) / 2;
+      G.arrows = { x1: W / 2 - 0.85 * d, x2: W / 2 + 0.85 * d, y: G.ground + 12 + d / 2, d };
+    }
+
+    // word
+    Object.assign(word.style, {
+      left: G.word.x + 'px', top: G.word.top + 'px', width: G.word.w + 'px', height: G.word.cap + 'px',
+    });
+    // arrows
+    for (const [btn, x] of [[prevBtn, G.arrows.x1], [nextBtn, G.arrows.x2]]) {
+      Object.assign(btn.style, { left: x + 'px', top: G.arrows.y + 'px', width: G.arrows.d + 'px', height: G.arrows.d + 'px' });
+    }
+    // dots
+    const s = G.carW / F.carW;
+    const tw = Math.max(22, 45.4 * s), th = Math.max(20, 41 * s);
+    Object.assign(dots.style, {
+      height: G.word.top + 0.75 * G.word.cap + 'px',
+      backgroundSize: `${tw}px ${th}px`,
+      backgroundPosition: `${mod(W / 2 - tw / 2, tw)}px ${31 * s - th / 2}px`,
+    });
+    // canvas
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const bw = Math.round(W * dpr), bh = Math.round(H * dpr);
+    if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
+    lastBg = '';
+    draw();
+  }
+
+  // ---------- background ----------
+  let lastBg = '';
+  function mapRow(row) {
+    const A = [[0, 0], [159, G.word.top], [628, G.ground], [810, H]];
+    for (let i = 1; i < A.length; i++) {
+      if (row <= A[i][0] || i === A.length - 1) {
+        const [r0, y0] = A[i - 1], [r1, y1] = A[i];
+        return clamp(y0 + ((row - r0) / (r1 - r0)) * (y1 - y0), 0, H);
+      }
+    }
+    return H;
+  }
+  function currentColor() {
+    const f = Math.floor(pos), t = pos - f;
+    const a = COLORS[mod(f, 4)], b = COLORS[mod(f + 1, 4)];
+    return a.map((v, i) => v + (b[i] - v) * t);
+  }
+  function paintBackground() {
+    const c = currentColor();
+    const stops = BG_ROWS.map((row, i) => {
+      const t = BG_AMT[i];
+      const col = t < 0 ? c.map((v) => Math.round(v * (1 + t))) : c.map((v) => Math.round(v + (255 - v) * t));
+      return `rgb(${col.join(',')}) ${mapRow(row).toFixed(1)}px`;
+    });
+    const bg = `linear-gradient(180deg, ${stops.join(', ')})`;
+    if (bg !== lastBg) { hero.style.backgroundImage = bg; lastBg = bg; }
+  }
+
+  // ---------- word fitting ----------
+  function fitWord() {
+    const ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = '450 100px "Albert Sans"';
+    const asc = ctx.measureText('T').actualBoundingBoxAscent;
+    if (!asc) return;
+    const size = (100 * F.cap) / asc;
+    ctx.font = `450 ${size}px "Albert Sans"`;
+    const NS = 'http://www.w3.org/2000/svg';
+    const frag = document.createDocumentFragment();
+    for (const [ch, l, r] of LETTERS) {
+      const m = ctx.measureText(ch);
+      const sx = (r - l) / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
+      const t = document.createElementNS(NS, 'text');
+      t.setAttribute('font-size', size.toFixed(3));
+      t.setAttribute('transform', `translate(${(l - F.wordX + m.actualBoundingBoxLeft * sx).toFixed(3)} ${F.cap}) scale(${sx.toFixed(5)} 1)`);
+      t.textContent = ch;
+      frag.appendChild(t);
+    }
+    wordSvg.replaceChildren(frag);
+  }
+
+  // ---------- textures ----------
+  let texCanvases = null;
+  function buildTexture(img, meta) {
+    const c = document.createElement('canvas');
+    c.width = TEX.w; c.height = TEX.h;
+    const ctx = c.getContext('2d');
+    const shadow = (cx, cy, rx, ry, A) => {
+      ctx.save();
+      ctx.translate(cx, cy); ctx.scale(rx, ry);
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+      g.addColorStop(0, `rgba(10,7,10,${A})`);
+      g.addColorStop(0.45, `rgba(10,7,10,${0.55 * A})`);
+      g.addColorStop(1, 'rgba(10,7,10,0)');
+      ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 2);
+      ctx.restore();
+    };
+    // The photos already carry their own contact shadow; these add a soft footprint under it.
+    shadow(TEX.cx, TEX.ground - 4, 712, 41, 0.16);
+    shadow(TEX.cx, TEX.ground - 2, 507, 24, 0.14);
+    for (const wx of meta.wheels) shadow(TEX.left + wx, TEX.ground - 1, 190, 16, 0.42);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, TEX.left, TEX.ground - meta.ground, CROP_W, CROP_H);
+    return c;
+  }
+
+  function loadImage(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      if (!src.startsWith('data:')) img.crossOrigin = 'anonymous';
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = src;
+    });
+  }
+
+  // ---------- renderer ----------
+  let renderer = null;
+
+  const VS = `
+    attribute vec4 a;            // xy: css px, zw: uv
+    uniform vec2 u_res;
+    varying vec2 v_uv;
+    void main() {
+      v_uv = a.zw;
+      vec2 p = a.xy / u_res * 2.0 - 1.0;
+      gl_Position = vec4(p.x, -p.y, 0.0, 1.0);
+    }`;
+  const FS = `
+    precision highp float;
+    uniform sampler2D u_tex;
+    uniform vec2 u_rad;
+    uniform float u_bias;
+    uniform float u_blur;
+    varying vec2 v_uv;
+    void main() {
+      if (u_blur < 0.5) { gl_FragColor = texture2D(u_tex, v_uv, -0.35); return; }
+      vec4 acc = vec4(0.0);
+      float ws = 0.0;
+      for (int i = 0; i < 28; i++) {
+        float f = float(i) + 0.5;
+        float r = sqrt(f / 28.0);
+        float an = f * 2.399963;
+        float w = exp(-2.0 * r * r);
+        acc += texture2D(u_tex, v_uv + vec2(cos(an), sin(an)) * r * u_rad, u_bias) * w;
+        ws += w;
+      }
+      gl_FragColor = acc / ws;
+    }`;
+
+  function createGL() {
+    const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+    if (!gl) return null;
+    const sh = (type, src) => {
+      const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      return s;
+    };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+    const loc = {
+      a: gl.getAttribLocation(prog, 'a'),
+      res: gl.getUniformLocation(prog, 'u_res'),
+      rad: gl.getUniformLocation(prog, 'u_rad'),
+      bias: gl.getUniformLocation(prog, 'u_bias'),
+      blur: gl.getUniformLocation(prog, 'u_blur'),
+      tex: gl.getUniformLocation(prog, 'u_tex'),
+    };
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, 16 * 4, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(loc.a);
+    gl.vertexAttribPointer(loc.a, 4, gl.FLOAT, false, 0, 0);
+    gl.uniform1i(loc.tex, 0);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.clearColor(0, 0, 0, 0);
+
+    const aniso = gl.getExtension('EXT_texture_filter_anisotropic') || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    const textures = texCanvases.map((c) => {
+      const t = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(4, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+      return t;
+    });
+    const verts = new Float32Array(16);
+
+    return {
+      kind: 'webgl',
+      draw(items) {
+        if (gl.isContextLost()) return;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(loc.res, W, H);
+        for (const it of items) {
+          let { left: x0, top: y0, w, h, sigma } = it;
+          let u0 = 0, v0 = 0, u1 = 1, v1 = 1;
+          const blur = sigma > 0.06;
+          if (blur) {
+            const g = 2.2 * sigma;
+            u0 = -g / w; v0 = -g / h; u1 = 1 + g / w; v1 = 1 + g / h;
+            x0 -= g; y0 -= g; w += 2 * g; h += 2 * g;
+            gl.uniform2f(loc.rad, (2 * sigma) / it.w, (2 * sigma) / it.h);
+            gl.uniform1f(loc.bias, Math.log2(Math.max(1, sigma * dpr * 0.55)));
+          }
+          gl.uniform1f(loc.blur, blur ? 1 : 0);
+          const x1 = x0 + w, y1 = y0 + h;
+          verts.set([x0, y0, u0, v0, x1, y0, u1, v0, x0, y1, u0, v1, x1, y1, u1, v1]);
+          gl.bufferSubData(gl.ARRAY_BUFFER, 0, verts);
+          gl.bindTexture(gl.TEXTURE_2D, textures[it.slide]);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+      },
+    };
+  }
+
+  function create2D() {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    return {
+      kind: '2d',
+      draw(items) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.imageSmoothingQuality = 'high';
+        for (const it of items) {
+          ctx.filter = it.sigma > 0.06 ? `blur(${it.sigma * dpr}px)` : 'none';
+          ctx.drawImage(texCanvases[it.slide], it.left, it.top, it.w, it.h);
+        }
+        ctx.filter = 'none';
+      },
+    };
+  }
+
+  function initRenderer() {
+    try { renderer = createGL(); } catch (e) { renderer = null; }
+    if (!renderer && !canvas.getContext('webgl')) renderer = create2D();
+    draw();
+  }
+
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    renderer = null;
+    clearAutoplay();
+  });
+  canvas.addEventListener('webglcontextrestored', () => {
+    if (texCanvases) { initRenderer(); scheduleAutoplay(); }
+  });
+
+  // ---------- carousel state ----------
+  let pos = 0;            // whole numbers = cars at rest; unbounded
+  let anim = null;        // { from, to, start }
+  let queued = 0;
+  let announceNext = false;
+  let drag = null;
+  let pointerHeld = false;
+  let rafId = 0;
+
+  function items() {
+    const out = [];
+    if (!W) return out;
+    const reach = Math.ceil((W / 2 + 0.4 * G.carW) / G.step) + 1;
+    const n = Math.round(pos);
+    for (let i = n - reach; i <= n + reach; i++) {
+      const o = i - pos, t = Math.min(1, Math.abs(o));
+      const s = 1 + (SIDE - 1) * t;
+      const cx = G.carCX + o * G.step;
+      const q = (G.carW * s) / TEX.carW;
+      const left = cx - TEX.cx * q, top = G.carCY - TEX.cy * q;
+      const w = TEX.w * q, h = TEX.h * q;
+      if (left > W + 20 || left + w < -20) continue;
+      out.push({ slide: mod(i, 4), left, top, w, h, sigma: SIDE_BLUR * (G.carW / F.carW) * t, d: Math.abs(o) });
+    }
+    return out.sort((a, b) => b.d - a.d);
+  }
+
+  function draw() {
+    if (!W) return;
+    paintBackground();
+    if (renderer) renderer.draw(items());
+  }
+
+  function requestDraw() { if (!rafId) rafId = requestAnimationFrame(frame); }
+  function frame(now) {
+    rafId = 0;
+    if (anim) {
+      const x = clamp((now - anim.start) / DUR, 0, 1);
+      pos = anim.from + (anim.to - anim.from) * ease(x);
+      if (x >= 1) { pos = anim.to; anim = null; draw(); settle(); return; }
+      requestDraw();
+    }
+    draw();
+  }
+
+  function moveTo(from, to, start) {
+    clearAutoplay();
+    if (reduced) { anim = null; pos = to; draw(); settle(); return; }
+    anim = { from, to, start };
+    requestDraw();
+  }
+
+  function settle() {
+    if (anim || drag) return;
+    pos = Math.round(pos);
+    if (announceNext) { announceNext = false; status.textContent = SLIDES[mod(pos, 4)].name; }
+    updatePanel();
+    if (queued) { const d = queued; queued = 0; step(d, true); return; }
+    scheduleAutoplay();
+  }
+
+  function step(dir, user) {
+    if (drag && drag.active) return;
+    if (user) announceNext = true;
+    if (anim) { queued = dir; return; }
+    const base = Math.round(pos);
+    moveTo(base, base + dir, performance.now());
+  }
+
+  // Continue toward `target` on the same curve, starting from the current pos.
+  function joinTo(target) {
+    const remaining = Math.min(1, Math.abs(target - pos));
+    if (reduced || remaining < 1e-4) { anim = null; pos = target; draw(); settle(); return; }
+    const dir = Math.sign(target - pos);
+    moveTo(target - dir, target, performance.now() - invEase(1 - remaining) * DUR);
+  }
+
+  // ---------- spec panel follows the car at rest ----------
+  const MODELS = window.HALVEN_MODELS || [];
+  const specEls = specs.querySelectorAll('[data-spec]');
+  const fullLink = specs.querySelector('a.full');
+  function updatePanel() {
+    const m = MODELS[mod(Math.round(pos), 4)];
+    if (!m) return;
+    specEls.forEach((el) => { const k = el.dataset.spec; el.textContent = k === 'name' ? m.name : m.specs[k]; });
+    fullLink.href = `model.html?m=${m.id}`;
+  }
+
+  // ---------- autoplay ----------
+  let apTimer = 0, apReady = false, focusPause = false, offscreen = false;
+  function clearAutoplay() { if (apTimer) { clearTimeout(apTimer); apTimer = 0; } }
+  function canAutoplay() {
+    return apReady && !reduced && !!renderer && !document.hidden && !pointerHeld && !focusPause && !offscreen && !anim && !drag;
+  }
+  // Pause while the hero is scrolled out of view.
+  new IntersectionObserver(([e]) => {
+    offscreen = !e.isIntersecting;
+    if (offscreen) clearAutoplay(); else if (!anim && !drag) scheduleAutoplay();
+  }).observe(hero);
+  function scheduleAutoplay() {
+    clearAutoplay();
+    if (!canAutoplay()) return;
+    apTimer = setTimeout(() => { apTimer = 0; if (canAutoplay()) step(1, false); }, WAIT);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearAutoplay(); else if (!anim && !drag) scheduleAutoplay();
+  });
+  const onReducedChange = () => {
+    reduced = reducedMQ.matches;
+    if (reduced) { clearAutoplay(); if (anim) { pos = anim.to; anim = null; draw(); settle(); } }
+    else scheduleAutoplay();
+  };
+  if (reducedMQ.addEventListener) reducedMQ.addEventListener('change', onReducedChange);
+  else reducedMQ.addListener(onReducedChange);
+  const isKeyboardFocus = (el) => { try { return !!el && hero.contains(el) && el.matches('a, button') && el.matches(':focus-visible'); } catch (e) { return false; } };
+  document.addEventListener('focusin', (e) => {
+    if (isKeyboardFocus(e.target)) { focusPause = true; clearAutoplay(); }
+  });
+  document.addEventListener('focusout', () => {
+    setTimeout(() => {
+      const was = focusPause;
+      focusPause = isKeyboardFocus(document.activeElement);
+      if (was && !focusPause && !anim && !drag) scheduleAutoplay();
+    }, 0);
+  });
+
+  // ---------- arrows ----------
+  const pulse = (btn) => { btn.classList.remove('pulse'); void btn.offsetWidth; btn.classList.add('pulse'); };
+  prevBtn.addEventListener('click', () => { pulse(prevBtn); step(-1, true); });
+  nextBtn.addEventListener('click', () => { pulse(nextBtn); step(1, true); });
+  [prevBtn, nextBtn].forEach((b) => b.addEventListener('animationend', () => b.classList.remove('pulse')));
+  // Left / right arrow keys drive the carousel while it's on screen (not while typing or in the menu).
+  document.addEventListener('keydown', (e) => {
+    if (offscreen || e.altKey || e.ctrlKey || e.metaKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    if (document.querySelector('dialog[open]') || (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]'))) return;
+    e.preventDefault();
+    const btn = e.key === 'ArrowLeft' ? prevBtn : nextBtn;
+    pulse(btn);
+    step(e.key === 'ArrowLeft' ? -1 : 1, true);
+  });
+
+  // ---------- drag / swipe ----------
+  const now = () => performance.now();
+  surface.addEventListener('pointerdown', (e) => {
+    if (drag) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const dest = anim ? anim.to : null;
+    anim = null;
+    queued = 0;
+    clearAutoplay();
+    pointerHeld = true;
+    drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, startPos: pos, dest, active: false, gaveUp: false, trail: [] };
+    try { surface.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+  });
+  surface.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.active) {
+      if (drag.gaveUp) return;
+      const ax = Math.abs(dx), ay = Math.abs(dy);
+      if (ax > 5 && ax > ay) {
+        drag.active = true;
+        drag.x0 = e.clientX;
+        drag.trail.push({ t: e.timeStamp || now(), x: e.clientX });
+        surface.classList.add('grabbing');
+      } else if (ay > 5) { drag.gaveUp = true; }
+      return;
+    }
+    pos = drag.startPos - (e.clientX - drag.x0) / G.step;
+    const t = e.timeStamp || now(); // event time: robust when frames are slow
+    drag.trail.push({ t, x: e.clientX });
+    while (drag.trail.length > 2 && t - drag.trail[0].t > 90) drag.trail.shift();
+    requestDraw();
+  });
+  function release(e, cancelled) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag;
+    drag = null;
+    pointerHeld = false;
+    surface.classList.remove('grabbing');
+    try { if (surface.hasPointerCapture(e.pointerId)) surface.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    if (!d.active) { joinTo(d.dest != null ? d.dest : Math.round(pos)); return; }
+    announceNext = true;
+    const t = e.timeStamp || now();
+    let v = 0;
+    const tr = d.trail, last = tr[tr.length - 1];
+    if (tr.length >= 2 && t - last.t < 90) v = (last.x - tr[0].x) / Math.max(1, last.t - tr[0].t);
+    let target = Math.round(pos);
+    if (!cancelled && Math.abs(v) > 0.45) target = v < 0 ? Math.ceil(pos) : Math.floor(pos);
+    joinTo(target);
+  }
+  surface.addEventListener('pointerup', (e) => release(e, false));
+  surface.addEventListener('pointercancel', (e) => release(e, true));
+  surface.addEventListener('lostpointercapture', (e) => release(e, false));
+
+  // ---------- load sequence ----------
+  let revealed = false;
+  function reveal() {
+    if (revealed) return;
+    revealed = true;
+    hero.classList.remove('pending');
+    if (!reduced && Element.prototype.animate) {
+      const kf = [{ opacity: 0, translate: '0 16px' }, { opacity: 1, translate: '0 0' }];
+      const base = { duration: 850, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' };
+      [[word, 0], [canvas, 60], [nav, 120], [prevBtn, 150], [nextBtn, 150], [specs, 150]]
+        .forEach(([el, delay]) => el.animate(kf, { ...base, delay }));
+    }
+    setTimeout(() => { apReady = true; if (!anim && !drag) scheduleAutoplay(); }, 1000);
+  }
+
+  layout();
+  new ResizeObserver(() => layout()).observe(hero);
+
+  const fontReady = (document.fonts ? document.fonts.load('450 100px "Albert Sans"') : Promise.resolve([]))
+    .then((faces) => { if (faces && faces.length) { fitWord(); layout(); } });
+
+  const carsReady = Promise.all(IMAGE_SOURCES.map(loadImage)).then((imgs) => {
+    texCanvases = imgs.map((img, i) => buildTexture(img, CAR_META[i]));
+    initRenderer();
+  });
+
+  Promise.allSettled([fontReady, carsReady]).then(() => requestAnimationFrame(reveal));
+  setTimeout(reveal, 6000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a test drive | HalvenMotos</title>
+<meta name="description" content="Book a HalvenMotos test drive at Halven Works or at your door, and find answers to common questions.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="https://fonts.gstatic.com/s/albertsans/v4/i7dOIFdwYjGaAMFtZd_QA1ZbYFc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <button class="sh-menu" type="button" aria-label="Open menu" data-menu-open><svg viewBox="0 0 12 10" aria-hidden="true"><path d="M0 1.2h12M0 5h12M0 8.8h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <a class="sh-logo" href="index.html">HalvenMotos<sup>®</sup></a>
+  <nav class="sh-links" aria-label="Primary"><a href="models.html">Models</a><a href="about.html">About</a><a class="sh-cta" href="contact.html">Contact Now</a></nav>
+</header>
+
+<main id="main">
+  <section class="page-hero" style="--c:#7e1a1c">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>Book a test drive.</h1>
+      <p class="lede">Tell us which car and when. We'll confirm a time within one working day, at Halven Works or at your door.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="form-title">
+    <div class="wrap split form-split">
+      <div class="form-card reveal" id="form-card">
+        <h2 class="visually-hidden" id="form-title">Test drive request</h2>
+        <form id="drive-form" class="form-grid" action="#" method="post">
+          <div class="field">
+            <label for="f-name">Full name</label>
+            <input id="f-name" name="name" autocomplete="name" required data-error="e-name">
+            <span class="error-msg" id="e-name">Please tell us your name.</span>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required data-error="e-email">
+            <span class="error-msg" id="e-email">Please enter a valid email address, like name@example.com.</span>
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone <span class="opt">(optional)</span></label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="f-model">Model</label>
+            <select id="f-model" name="model" required data-error="e-model">
+              <option value="">Choose a model</option>
+            </select>
+            <span class="error-msg" id="e-model">Please choose a model.</span>
+          </div>
+          <div class="field">
+            <label for="f-date">Preferred date</label>
+            <input id="f-date" name="date" type="date" required data-error="e-date">
+            <span class="error-msg" id="e-date">Please pick a date from tomorrow onwards.</span>
+          </div>
+          <div class="field">
+            <label for="f-where">Where</label>
+            <select id="f-where" name="where">
+              <option>At Halven Works</option>
+              <option>Brought to my address</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="f-msg">Anything we should know? <span class="opt">(optional)</span></label>
+            <textarea id="f-msg" name="message"></textarea>
+          </div>
+          <div class="check full">
+            <input id="f-consent" name="consent" type="checkbox" required data-error="e-consent">
+            <label for="f-consent">I agree to be contacted about this test drive.</label>
+            <span class="error-msg" id="e-consent">Please tick this box so we can reach you.</span>
+          </div>
+          <div class="form-actions full">
+            <button class="btn btn-accent" type="submit">Request test drive</button>
+            <p class="form-note">We reply within one working day.</p>
+          </div>
+        </form>
+      </div>
+
+      <aside class="reveal" aria-label="Showroom details">
+        <ul class="info-list">
+          <li><h3>Showroom</h3><p>Halven Works<br>Visitor entrance by the test road</p></li>
+          <li><h3>Opening hours</h3><p>Monday to Saturday, 10:00–18:00<br>Sunday by appointment</p></li>
+          <li><h3>Email</h3><p><a href="mailto:hello@halvenmotos.example">hello@halvenmotos.example</a></p></li>
+          <li><h3>Prefer to see it first?</h3><p><a class="link-arrow" href="models.html">Browse the lineup <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13.4M9 2.4 14.6 8 9 13.6"/></svg></a></p></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" id="faq" aria-labelledby="faq-title">
+    <div class="wrap split" style="align-items:start">
+      <div class="split-copy reveal stick-wide">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="h2" id="faq-title">Good questions.</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>How long is a test drive?</summary>
+          <p>About ninety minutes: a short briefing, an hour on the road and time for questions afterwards. Track sessions at Halven Works run for half a day.</p>
+        </details>
+        <details>
+          <summary>Can I drive more than one car?</summary>
+          <p>Yes. At Halven Works you can try any two cars from the lineup back to back. Mention it in the message box.</p>
+        </details>
+        <details>
+          <summary>What do I need to bring?</summary>
+          <p>A full driving licence you've held for at least three years, and comfortable shoes. We provide everything else.</p>
+        </details>
+        <details>
+          <summary>Do you deliver test cars?</summary>
+          <p>We can bring a car to your address in most regions we deliver to. Choose “Brought to my address” and we'll confirm availability.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-site-footer></div>
+
+<script src="assets/models.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(() => {
+  const { MODELS, esc } = window.HM;
+  const form = document.getElementById('drive-form');
+  const select = document.getElementById('f-model');
+  const date = document.getElementById('f-date');
+
+  select.insertAdjacentHTML('beforeend', MODELS.map((m) => `<option value="${m.id}">${esc(m.name)} · ${esc(m.kind)}</option>`).join(''));
+  const pre = new URLSearchParams(location.search).get('m');
+  if (MODELS.some((m) => m.id === pre)) select.value = pre;
+
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  date.min = iso(tomorrow);
+
+  // Fires only when every field is valid (native constraint validation runs first).
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    // TODO: send the request to your booking backend here (fetch POST with new FormData(form)).
+    const data = new FormData(form);
+    const m = MODELS.find((x) => x.id === data.get('model'));
+    const first = String(data.get('name')).trim().split(/\s+/)[0];
+    const when = new Date(data.get('date') + 'T12:00').toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+    const card = document.getElementById('form-card');
+    card.innerHTML = `
+      <div class="form-success">
+        <span class="check-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <p class="eyebrow">Request ready</p>
+        <h2 tabindex="-1">Thanks, ${esc(first)}.</h2>
+        <p>Your ${esc(m.name)} test drive for ${esc(when)} is noted. ${data.get('where') === 'At Halven Works' ? 'We will meet you at Halven Works.' : 'We will confirm delivery to your address.'}</p>
+        <p class="form-note">Concept site: this form isn't connected to a booking system yet, so no request was sent.</p>
+        <a class="btn btn-light" href="model.html?m=${m.id}">Back to ${esc(m.name)}</a>
+      </div>`;
+    card.querySelector('h2').focus();
+  });
+})();
+</script>
+</body>
+</html>

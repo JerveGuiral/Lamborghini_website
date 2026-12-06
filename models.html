@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Models | HalvenMotos</title>
+<meta name="description" content="The HalvenMotos lineup: Vento, Rapace, Serpe and Altura, side by side.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="https://fonts.gstatic.com/s/albertsans/v4/i7dOIFdwYjGaAMFtZd_QA1ZbYFc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <button class="sh-menu" type="button" aria-label="Open menu" data-menu-open><svg viewBox="0 0 12 10" aria-hidden="true"><path d="M0 1.2h12M0 5h12M0 8.8h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <a class="sh-logo" href="index.html">HalvenMotos<sup>®</sup></a>
+  <nav class="sh-links" aria-label="Primary"><a href="models.html">Models</a><a href="about.html">About</a><a class="sh-cta" href="contact.html">Contact Now</a></nav>
+</header>
+
+<main id="main">
+  <section class="page-hero" style="--c:#8c3a0e">
+    <div class="wrap">
+      <p class="eyebrow">The lineup</p>
+      <h1>Four ways out.</h1>
+      <p class="lede">Two hybrids, one pure V10 and a super-SUV with room for five. The same ground line, four different moods.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Models">
+    <div class="wrap">
+      <div class="card-grid" data-cards data-big-name></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Side by side</p>
+        <h2 class="h2" id="compare-title">Compare the lineup.</h2>
+      </div>
+      <div class="table-wrap reveal" tabindex="0" role="region" aria-labelledby="compare-caption">
+        <table class="spec-table compare" data-compare></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-band reveal" style="--c:#2b5e1e">
+        <p class="eyebrow" style="color:rgba(255,255,255,.7)">Still deciding?</p>
+        <h2 class="h2" id="cta-title">Drive two back to back.</h2>
+        <p>Book a session at Halven Works and try any two cars from the lineup on the same afternoon.</p>
+        <div class="actions"><a class="btn btn-accent" href="contact.html">Book a test drive</a></div>
+        <img src="assets/car-2.webp" alt="" width="1340" height="512" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+</main>
+<div data-site-footer></div>
+
+<script src="assets/models.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(() => {
+  const { MODELS, esc } = window.HM;
+  // Rows come from each model's full spec list (same order for every car; index 10 differs per car).
+  const ROWS = [['Engine', 0], ['Output', 1], ['Torque', 2], ['0–100 km/h', 3], ['0–200 km/h', 4], ['Top speed', 5],
+    ['Gearbox', 6], ['Drivetrain', 7], ['Weight', 8], ['Range (per tank)', 9], ['Seats', 11]];
+  document.querySelector('[data-compare]').innerHTML = `
+    <caption id="compare-caption">Specifications, all four models</caption>
+    <thead><tr><th scope="col">Spec</th>${MODELS.map((m) => `<th scope="col" style="--c:${m.color}"><i aria-hidden="true"></i><a href="model.html?m=${m.id}">${esc(m.name)}</a></th>`).join('')}</tr></thead>
+    <tbody>${ROWS.map(([label, i]) => `<tr><th scope="row">${label}</th>${MODELS.map((m) => `<td>${esc(m.full[i][1])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+})();
+</script>
+</body>
+</html>
